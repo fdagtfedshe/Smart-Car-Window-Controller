@@ -1,0 +1,26 @@
+--cpu Cortex-M3
+"v2_project\startup_stm32f103xe.o"
+"v2_project\main.o"
+"v2_project\gpio.o"
+"v2_project\can.o"
+"v2_project\usart.o"
+"v2_project\stm32f1xx_it.o"
+"v2_project\stm32f1xx_hal_msp.o"
+"v2_project\stm32f1xx_hal_gpio_ex.o"
+"v2_project\stm32f1xx_hal_can.o"
+"v2_project\stm32f1xx_hal.o"
+"v2_project\stm32f1xx_hal_rcc.o"
+"v2_project\stm32f1xx_hal_rcc_ex.o"
+"v2_project\stm32f1xx_hal_gpio.o"
+"v2_project\stm32f1xx_hal_dma.o"
+"v2_project\stm32f1xx_hal_cortex.o"
+"v2_project\stm32f1xx_hal_pwr.o"
+"v2_project\stm32f1xx_hal_flash.o"
+"v2_project\stm32f1xx_hal_flash_ex.o"
+"v2_project\stm32f1xx_hal_exti.o"
+"v2_project\stm32f1xx_hal_uart.o"
+"v2_project\system_stm32f1xx.o"
+--strict --scatter "V2_project\V2_project.sct"
+--summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list "V2_project.map" -o V2_project\V2_project.axf

@@ -1,0 +1,55 @@
+# STM32 编译产物
+*.o
+*.elf
+*.map
+*.bin
+*.hex
+*.axf
+*.out
+
+# Keil/IAR 项目文件
+*.plg
+*.opt
+*.uvgui.*
+*.uvopt
+*.uvproj.debug
+*.uvguix.*
+
+# Build 输出目录
+Build/
+Debug/
+Release/
+Objects/
+Listings/
+
+# FreeRTOS
+FreeRTOS/Source/portable/GCC/
+FreeRTOS/Source/portable/RVDS/
+
+# CubeMX 生成文件
+Core/Inc/*_cubemx.h
+Core/Src/*_cubemx.c
+
+# 临时文件
+*~
+*.tmp
+*.bak
+*.swp
+.DS_Store
+
+# 日志文件
+*.log
+
+# IDE 配置
+.vscode/
+.cproject/
+.project/
+.settings/
+
+# 硬件设计文件临时产物
+*.b#*
+*.bak*
+
+# 文档生成文件
+doxygen/
+docs/_build/
