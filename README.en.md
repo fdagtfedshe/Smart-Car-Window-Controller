@@ -24,12 +24,23 @@ It contains all **stable and workable** hardware designs, firmware source codes,
 ### 2. For Developers Who Wish to Conduct In-Depth Research or Challenge Hardware
 
 - **Explore Hardware Upgrades**: Check [V2_Development_Board](./V2_开发板) to learn about the optimized design and unresolved challenges of the V2 version.
+<<<<<<< HEAD
 
 - **Understand Communication Protocols**: Read [Detailed Communication Protocol](./通信协议详解.md) to learn about the data formats inside and outside the system.
 
 - **Review the Full Development Process**: Read [Intelligent Window Controller Project Introduction](./智能车窗控制器项目介绍.md) and [Development Logs & Reflections](./开发日志与反思.md) to understand the complete thinking and decision-making process of the project from conception to launch.
   
   ### 3. Compilation & Burning (V1 Stable Version)
+=======
+  
+- **Understand Communication Protocols**: Read [Detailed Communication Protocol](./通信协议详解.md) to learn about the data formats inside and outside the system.
+  
+- **Review the Full Development Process**: Read [Intelligent Window Controller Project Introduction](./智能车窗控制器项目介绍.md) and [Development Logs & Reflections](./开发日志与反思.md) to understand the complete thinking and decision-making process of the project from conception to launch.
+  
+  ### 3. Compilation & Burning (V1 Stable Version)
+  
+
+>>>>>>> 6591921c00e969dab44f2fa001e7162d4b364d39
 1. **Environment**: Install Keil MDK-ARM (or STM32CubeIDE) and the corresponding STM32 chip support package.
 2. **Open Project**: Enter [V1_Main_Controller](./V1_主控制器) and open the `.uvprojx` or `.ioc` project file.
 3. **Compile**: According to your development board model, you may need to adjust a small number of pin macro definitions in `main.h`, then compile.
@@ -55,4 +66,8 @@ graph TD
  H --> I[UART Output Status Data Frame];
 ```
 
+<<<<<<< HEAD
 ### 
+=======
+###
+>>>>>>> 6591921c00e969dab44f2fa001e7162d4b364d39
