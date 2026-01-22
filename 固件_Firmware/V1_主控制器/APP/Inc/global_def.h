@@ -34,6 +34,9 @@
 #define VOICE_ALL_UP              'i'      //语音控制所有电机上升
 #define VOICE_ALL_DOWN            'j'      //语音控制所有电机下降
 
+#define CAN_RETRY_COUNT            3       //最大重传次数
+#define RETRY_INTERVAL_MS         500      //重传间隔
+#define CAN_SIM_PRIORITY           4       //本帧的优先级越小越高0-15
 
 // ===================== 枚举类型 =====================
 // 控制模式枚举
@@ -67,6 +70,18 @@ typedef enum {
     MOTOR_LONG_UP,        // 上升长按
     MOTOR_LONG_DOWN,      // 下降长按
 } Key_t;                 
+
+// 故障类型枚举
+typedef enum {
+    FAULT_NONE = 0,          // 无故障
+    FAULT_IWDG_RESET = 1,    // IWDG超时复位
+    FAULT_WWDG_RESET = 2,    // WWDG超时复位
+    FAULT_WWDG_WINDOW = 3,   // WWDG喂狗窗口错误
+    FAULT_SENSOR_ERR = 4,    // 传感器数据异常
+    FAULT_MOTOR_DRIVE = 5,   // 电机驱动无响应
+    FAULT_QUEUE_BLOCK = 6,   // 消息队列阻塞
+    FAULT_CRC_CHECK = 7      // CAN帧CRC校验失败
+} FaultType_t;
 // ===================== 结构体定义 =====================
 // PID参数结构体 (用于调速)
 typedef struct {
@@ -112,6 +127,14 @@ typedef struct {
     MotorCmd_t last_cmd;        // 最后收到的控制命令
 } SystemState_t;
 
+typedef struct {
+
+  uint8_t tx_buff[10];
+  uint8_t retry_count;         //当前重传次数
+  uint32_t next_send_ms;       //下次发送时间戳
+  uint8_t is_pending;            //是否有待发送数据
+  
+}UART_CAN_SendHandle;
 
 
 #endif /* GLOBAL_DEF_H */

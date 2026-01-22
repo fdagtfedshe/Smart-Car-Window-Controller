@@ -266,11 +266,12 @@ void StartSensorTask(void *argument)
 void StartCANComTask(void *argument)
 {
   /* USER CODE BEGIN StartCANComTask */
-  
+  UART_CAN_SendHandle handle;
+  UartCanInit(&handle);
   /* Infinite loop */
   for(;;)
   {
-    Uart_CommProcess();
+    Uart_CommProcess(&handle);
     osDelay(500);
   }
   /* USER CODE END StartCANComTask */

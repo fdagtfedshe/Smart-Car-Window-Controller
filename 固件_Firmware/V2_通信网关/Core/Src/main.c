@@ -29,7 +29,7 @@
 
 /* Private typedef -----------------------------------------------------------*/
 /* USER CODE BEGIN PTD */
-uint8_t uart_rx_buffer[8];
+uint8_t uart_rx_buffer[10];
 uint8_t Index=0;
 uint8_t rx_data;
 volatile uint8_t ready_flag=0;
@@ -68,7 +68,7 @@ HAL_StatusTypeDef CAN_Send(uint8_t*data)
   tx_header.ExtId = 0;              // 扩展ID，标准帧下不用
   tx_header.IDE = CAN_ID_STD;       // 帧格式：标准帧
   tx_header.RTR = CAN_RTR_DATA;     // 帧类型：数据帧
-  tx_header.DLC = 8;                // 数据长度：8字节（必须与数组长度一致）
+  tx_header.DLC = 10;                // 数据长度：10字节（必须与数组长度一致）
   tx_header.TransmitGlobalTime = DISABLE;
   
   return HAL_CAN_AddTxMessage(&hcan, &tx_header, data, &mailbox);
