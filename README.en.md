@@ -25,16 +25,22 @@ It contains all **stable and workable** hardware designs, firmware source codes 
 ### 2. For Developers Who Want to Conduct In-Depth Research or Hardware Challenges
 
 - **Explore Hardware Upgrades**: Check [Hardware/V2_Development Board](./硬件_Hardware/V2_开发板) to learn about the optimized design and unsolved challenges of the V2 version.
+
 - **Understand the Communication Protocol**: Read [Communication Protocol Detailed Explanation](./通信协议详解.md) to learn about the data format inside and outside the system.
+
 - **Review the Full Development Process**: Read [Smart Car Window Controller Project Introduction](./智能车窗控制器项目介绍.md) and [Development Logs & Reflections](./开发日志与反思.md) to understand the complete thinking and decision-making process of the project from conception to launch.
   
   ### 3. For Developers Interested in GUI Development and Monitoring Software
   
   👉 **Check the [Tools/PySide6 Upper Computer](./工具_Tools/PySide6上位机) directory**
   This directory contains a cross-platform upper computer software developed based on **PySide6 (Qt for Python)**. It provides:
+
 - **Double Serial Port Management**: Connect the debug serial port and the dedicated car window monitoring serial port at the same time.
+
 - **Data Visualization**: Real-time display of four-way window opening (custom glass effect control), sensor status and control mode.
+
 - **Protocol Parsing**: Automatically parse the 10-byte window status protocol frame and perform CRC verification.
+
 - **Data Logging**: View alarm and communication logs.
   This software is an excellent example for learning **industrial control GUI development**, **serial port communication**, **multi-threading** and **data visualization**. Its detailed learning path and modular code can be found in the associated [PySide6-Learning](https://gitee.com/your-username/PySide6-Learning) repository.
   
@@ -89,6 +95,7 @@ All forms of communication, learning and secondary development are welcome. If y
 **Related Projects & Learning Resources**
 
 - **[PySide6 Learning & Practical Repository](https://gitee.com/your-username/PySide6-Learning)**: Complete development tutorials and modular code for the upper computer software of this project.
+
 - **[Smart Device Vibration Analyzer Project Plan](./智能设备振动分析仪项目规划.md)**: The next advanced project under planning based on the technical accumulation of this project.
   
   # 
