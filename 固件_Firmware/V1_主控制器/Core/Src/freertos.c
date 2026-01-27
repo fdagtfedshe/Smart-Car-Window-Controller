@@ -216,7 +216,7 @@ void StartControlTask(void *argument)
         }
       }
       
-      if(osMutexAcquire(status_mutexHandle, 100) == osOK) // 等待最多100ms
+      if(osMutexAcquire(status_mutexHandle, 200) == osOK) // 等待最多100ms
       {
           g_system_state.last_cmd = cmd;
           osMutexRelease(status_mutexHandle); // 释放锁
@@ -241,16 +241,25 @@ void StartSensorTask(void *argument)
   /* USER CODE BEGIN StartSensorTask */
   SensorData_t sensor;
   Sensor_Init(&sensor);
+  osStatus_t status;
   /* Infinite loop */
   for(;;)
   {
     Sensor_process(&sensor);
     
-    if(osMutexAcquire(status_mutexHandle, 100) == osOK)
+    status = osMessageQueuePut(xQueueSensor, &sensor, 0, 100);
+    if(status==osOK)
     {
-        g_system_state.sensor = sensor; // 复制到全局状态
-        osMutexRelease(status_mutexHandle);
+      
+      if(osMutexAcquire(status_mutexHandle, 200) == osOK)
+      {
+          g_system_state.sensor = sensor; // 复制到全局状态
+          osMutexRelease(status_mutexHandle);
+      }
     }
+      
+    
+    
     osDelay(50);
   }
   /* USER CODE END StartSensorTask */
@@ -272,7 +281,7 @@ void StartCANComTask(void *argument)
   for(;;)
   {
     Uart_CommProcess(&handle);
-    osDelay(500);
+    osDelay(80);
   }
   /* USER CODE END StartCANComTask */
 }

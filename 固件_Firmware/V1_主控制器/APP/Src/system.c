@@ -321,7 +321,7 @@ void system_process(MotorCmd_t *cmd)
   SensorData_t sensor;
   osStatus_t status;
   
-  status=osMessageQueueGet(xQueueSensor,&sensor,NULL,osWaitForever);
+  status=osMessageQueueGet(xQueueSensor,&sensor,NULL,100);
   
   if(status!=osOK)
     return;

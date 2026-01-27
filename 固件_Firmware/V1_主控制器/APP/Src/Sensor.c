@@ -15,7 +15,6 @@ void Sensor_Init(SensorData_t *Sensor)
   Sensor->rain_adc_last_value=0;
   Sensor->rain_adc_now_value=5000;
   
-  osMessageQueuePut(xQueueSensor, Sensor, 0, osWaitForever);
 }
 
 void Sensor_process(SensorData_t *Sensor)
@@ -32,9 +31,7 @@ void Sensor_process(SensorData_t *Sensor)
     Sensor->rain_detected=1;
   else
     Sensor->rain_detected=0;
- 
-  osMessageQueuePut(xQueueSensor, Sensor, 0, osWaitForever);
-   Sensor->rain_adc_last_value=Sensor->rain_adc_now_value;
+  Sensor->rain_adc_last_value=Sensor->rain_adc_now_value;
   
   
 }
